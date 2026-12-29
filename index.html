@@ -247,6 +247,8 @@ footer p{margin:0;color:#e6ddd2}
 <script>
 const WHATSAPP="5521980323851"; // número com DDI e DDD, só dígitos, ex.: 5521999999999
 const BURGERS=[
+ {name:"Coalho com Melaço",top:"Novidade",desc:"Hambúrguer 150g, fatia generosa de queijo coalho, bacon, melaço de cana e maionese.",
+  prices:[["","150g",39]],fotos:["coalho-1","coalho-2","coalho-3","coalho-4"]},
  {name:"Big Cheddar Melt",top:true,desc:"Hambúrguer 150g, cheddar melt cremoso, cebola caramelizada e bacon.",
   prices:[["","150g",37]],fotos:["melt-1b","melt-3","melt-4"],
   upsell:"<strong>Versão smash 80g:</strong> Cheddar Melt, R$27."},
@@ -275,7 +277,7 @@ function carousel(fotos,key,name,shape,eager,top){
   const many=fotos.length>1;
   return `<div class="car ${shape}">
     <div class="track">${slides}</div>
-    ${top?`<span class="badge">Mais pedido</span>`:''}
+    ${top?`<span class="badge">${top===true?"Mais pedido":top}</span>`:''}
     ${many?`<button class="arrow prev" aria-label="Foto anterior" hidden>‹</button><button class="arrow next" aria-label="Próxima foto">›</button>
     <div class="dots">${fotos.map((_,k)=>`<span class="${k?'':'on'}"></span>`).join('')}</div>`:''}
   </div>`;
